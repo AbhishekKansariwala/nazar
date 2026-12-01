@@ -1,0 +1,10 @@
+{
+  "name": "@nazar/components",
+  "version": "0.130.0",
+  "description": "Nazar React components.",
+  "author": "Abhishek Kansariwala",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@nazar/api-client",
+  "version": "0.81.0",
+  "description": "TypeScript client for the Nazar API, generated from the Nazar OpenAPI contract.",
+  "author": "Abhishek Kansariwala <105289781+AbhishekKansariwala@users.noreply.github.com>",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "tsup": "^8.5.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.3"
+  }
+}

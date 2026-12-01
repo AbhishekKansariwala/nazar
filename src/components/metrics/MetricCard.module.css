@@ -1,0 +1,35 @@
+.clickable {
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.clickable:focus-visible {
+  outline: 2px solid var(--nz-focus);
+  outline-offset: 2px;
+}
+
+/* Standalone card: an accent ring marks the selected metric. */
+.bordered.selected {
+  border-color: var(--nz-teal);
+  box-shadow:
+    0 0 0 1px var(--nz-teal),
+    var(--nz-shadow-lift);
+}
+
+/* Inside a joined MetricsBar the bar clips outer rings, so highlight the cell instead. */
+.clickable:not(.bordered):hover {
+  background-color: var(--zen-interactive-bg-hover);
+}
+
+.clickable:not(.bordered).selected {
+  box-shadow: inset 0 -2px 0 var(--nz-teal);
+}
+
+/* Keep the info button from making the label row taller than cards without one. */
+.tooltip {
+  display: flex;
+  align-items: center;
+  height: 0;
+}

@@ -1,0 +1,26 @@
+.snippet {
+  margin-top: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--zen-border-muted);
+  background: var(--zen-surface-sunken);
+  overflow: hidden;
+}
+
+.toolbar {
+  padding: 6px 8px 6px 14px;
+  border-bottom: 1px solid var(--zen-border-muted);
+  background: color-mix(in oklab, var(--zen-surface) 60%, transparent);
+}
+
+.code {
+  margin: 0;
+  padding: 14px 16px;
+  max-height: 320px;
+  overflow: auto;
+  font-family: var(--zen-font-family-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--zen-fg);
+  white-space: pre;
+  tab-size: 2;
+}

@@ -1,0 +1,69 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px;
+  overflow: hidden;
+}
+
+/* A thin aurora edge marks this as Nazar's own summary, not raw data. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--nz-aurora);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--nz-aurora);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--zen-surface-sunken);
+  line-height: 1.45;
+}
+
+.trend {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  color: var(--zen-fg-muted);
+  background: var(--zen-surface);
+}
+
+.item[data-tone="good"] .trend {
+  color: var(--zen-status-success);
+  background: var(--zen-status-success-bg);
+}
+
+.item[data-tone="bad"] .trend {
+  color: var(--zen-status-error);
+  background: var(--zen-status-error-bg);
+}

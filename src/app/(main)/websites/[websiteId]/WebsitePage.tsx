@@ -1,0 +1,62 @@
+'use client';
+import { Column, Row } from '@nazar/ui';
+import { useState } from 'react';
+import { ExpandedViewModal } from '@/app/(main)/websites/[websiteId]/ExpandedViewModal';
+import { Panel } from '@/components/common/Panel';
+import { DialogButton } from '@/components/input/DialogButton';
+import { UnitFilter } from '@/components/input/UnitFilter';
+import { InsightsCard } from '@/components/metrics/InsightsCard';
+import type { AnnotationRange } from '@/lib/annotations';
+import { AnnotationsButton } from './annotations/AnnotationsButton';
+import { AnnotationsModal } from './annotations/AnnotationsModal';
+import { WebsiteChart } from './WebsiteChart';
+import { WebsiteControls } from './WebsiteControls';
+import { WebsiteMetricsBar } from './WebsiteMetricsBar';
+import { WebsiteNoData } from './WebsiteNoData';
+import { WebsitePanels } from './WebsitePanels';
+
+export function WebsitePage({ websiteId }: { websiteId: string }) {
+  const [annotationRange, setAnnotationRange] = useState<AnnotationRange | null>(null);
+
+  return (
+    <Column gap>
+      <WebsiteControls websiteId={websiteId} allowBounceFilter={true} />
+      <WebsiteMetricsBar websiteId={websiteId} showChange={true} />
+      <WebsiteNoData websiteId={websiteId} />
+      <InsightsCard websiteId={websiteId} />
+      <Panel minHeight="520px">
+        <Row justifyContent="end">
+          <UnitFilter />
+        </Row>
+        <WebsiteChart
+          websiteId={websiteId}
+          showAnnotations
+          allowBarDrill
+          onAnnotationMoreClick={setAnnotationRange}
+          legendActions={<AnnotationsButton websiteId={websiteId} />}
+        />
+      </Panel>
+      <WebsitePanels websiteId={websiteId} />
+      <ExpandedViewModal websiteId={websiteId} />
+      <DialogButton
+        isOpen={!!annotationRange}
+        onOpenChange={isOpen => !isOpen && setAnnotationRange(null)}
+        title={null}
+        width="800px"
+      >
+        {({ close }) =>
+          annotationRange && (
+            <AnnotationsModal
+              websiteId={websiteId}
+              range={annotationRange}
+              onClose={() => {
+                close();
+                setAnnotationRange(null);
+              }}
+            />
+          )
+        }
+      </DialogButton>
+    </Column>
+  );
+}
